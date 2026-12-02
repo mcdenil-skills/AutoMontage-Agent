@@ -54,6 +54,9 @@
     "playwright": "^1.62.1"
   },
   "overrides": {
+    "cross-spawn": "7.1.0",
+    "terser": "5.51.3",
+    "ws": "8.23.0",
     "zod": "4.6.6"
   }
 }
