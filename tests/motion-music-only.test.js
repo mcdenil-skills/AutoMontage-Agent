@@ -64,9 +64,10 @@ test('music-only duration rounds up to whole frames', (t) => {
 
 test('regression: empty speech transcript leaves a resumable folder with the exact resume command', (t) => {
   const f = fixture(t);
-  const projectDir = path.join(f.root, 'half');
+  const fixtureRoot = fs.realpathSync(f.root);
+  const projectDir = path.join(fixtureRoot, 'half');
   const previousCwd = process.cwd();
-  process.chdir(f.root);
+  process.chdir(fixtureRoot);
   try {
     let calls = 0;
     assert.throws(() => runMotion({ narrationPath: f.narrationPath, project: 'Промо', projectDir }, {

@@ -256,7 +256,7 @@ test('a broken manifest found after the render gives an error report with exit 2
 test('a crashed Remotion render gives an error report and releases the render number', { skip: !hasFfmpeg }, async (t) => {
   const { layerDir, run, report } = await scaffold(t);
   const runToolImpl = (command, args, options) => {
-    if (options.stage === 'layer Remotion render') throw new Error('layer Remotion render: node завершился со status 1');
+    if (options.stage?.startsWith('layer Remotion render')) throw new Error('layer Remotion render: node завершился со status 1');
     return runProcessTool(command, args, options);
   };
   assert.equal(await run({ runToolImpl }), 2);
@@ -347,7 +347,7 @@ test('the render number stays claimed until its report is written', { skip: !has
     if (String(line).startsWith('Отчёт:') && String(line).includes('render-01')) seen.push([fs.existsSync(path.join(projectDir, 'qa', 'layer-motion-v01-render-01.json')), fs.existsSync(raw)]);
   };
   const runToolImpl = (command, args, options) => {
-    if (options.stage === 'layer Remotion render') throw new Error('layer Remotion render: node завершился со status 1');
+    if (options.stage?.startsWith('layer Remotion render')) throw new Error('layer Remotion render: node завершился со status 1');
     return runProcessTool(command, args, options);
   };
   assert.equal(await run({ runToolImpl, log }), 2);
@@ -453,7 +453,7 @@ test('the slot is held until the report is written, also when Remotion throws', 
     const fake = fakeRemotion(6, () => effectsOf(projectDir, 6));
     const runToolImpl = (command, args, options) => {
       assert.ok(held, `${options.stage} должен выполняться внутри слота`);
-      if (fails && options.stage === 'layer Remotion render') throw new Error('Remotion failed');
+      if (fails && options.stage?.startsWith('layer Remotion render')) throw new Error('Remotion failed');
       return fake.runToolImpl(command, args, options);
     };
     const log = (line) => {

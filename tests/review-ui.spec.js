@@ -1761,7 +1761,22 @@ test('media import owns the mutation lock, blocks a second import and abort rest
 test('concurrent tab busy import preserves unsaved commands diff and redo', async ({ page, context }) => {
   test.setTimeout(120_000);
   const media = makeBrowserImportFixtures();
-  await withBrowserReviewSession({ editable: true, threeScenes: true, broll: true }, async (session) => {
+  const delayedAbortProcess = async (options) => {
+    try {
+      return await runMediaProcess(options);
+    } catch (error) {
+      if (options.signal?.aborted) {
+        await new Promise((resolve) => setTimeout(resolve, 750));
+      }
+      throw error;
+    }
+  };
+  await withBrowserReviewSession({
+    editable: true,
+    threeScenes: true,
+    broll: true,
+    runMediaProcessImpl: delayedAbortProcess,
+  }, async (session) => {
     await openReview(page, session.url);
     await waitForEditReady(page);
     await dragBoundary(page, 0, 2.1);
@@ -1822,12 +1837,17 @@ test('concurrent tab busy import preserves unsaved commands diff and redo', asyn
 
       await other.getByRole('button', { name: /отменить загрузку/i }).click();
       await expect(other.locator('[data-media-import-status]')).toHaveAttribute('data-phase', 'aborted');
-      await page.waitForTimeout(500);
-      const recovered = page.waitForResponse((response) => (
-        response.url().endsWith('/api/validate') && response.status() === 200
-      ));
-      await page.getByRole('button', { name: /повторить проверку/i }).click();
-      await recovered;
+      const retryStatuses = [];
+      await expect.poll(async () => {
+        const responsePromise = page.waitForResponse((response) => (
+          response.url().endsWith('/api/validate')
+        ));
+        await page.getByRole('button', { name: /повторить проверку/i }).click();
+        const response = await responsePromise;
+        retryStatuses.push(response.status());
+        return response.status();
+      }, { timeout: 10_000, intervals: [100, 250, 500] }).toBe(200);
+      expect(retryStatuses).toContain(409);
       await expect(page.locator('[data-transient-busy]')).toBeHidden();
       await expect(page.locator('[data-media-import-status]')).toHaveAttribute('data-phase', 'idle');
       await expect(page.getByRole('button', { name: /^отменить$/i })).toBeEnabled();
