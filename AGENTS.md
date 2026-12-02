@@ -22,6 +22,8 @@ b-roll, музыкой и финишной обработкой через ffmpe
 - `ARCHITECTURE.md` – устройство и потоки данных;
 - `docs/TEMPLATES.md` – доступные композиции и обязательный lesson-процесс;
 - `docs/MOTION-KIT.md` – motion-слой ролика из готовых деталей движка и его автоматические проверки;
+- `docs/CAPCUT-CREATIVE-MOTION.md` – редактируемая выдача Creative Motion в новый локальный
+  CapCut: alpha-дорожки, 2.5D/3D-глубина, backup и полный preview;
 - `TESTING.md` – уровни проверки;
 - `DECISIONS.md` – принятые решения и их причины;
 - `CHANGELOG.md` – история релизов и заметные изменения по версиям;

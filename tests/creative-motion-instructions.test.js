@@ -181,3 +181,46 @@ test('reel skills start motion layers from the kit and gate them before the pult
   assert.match(turnkey, /--audio mute/u);
   assert.doesNotMatch(turnkey, /`brollMedia` с `audioMode: mute`/u);
 });
+
+test('editable CapCut handoff keeps source cuts, semantic alpha layers and depth order', () => {
+  const playbook = read('docs/CAPCUT-CREATIVE-MOTION.md');
+  const decisions = read('DECISIONS.md');
+  const turnkey = read('skills/reel-turnkey/SKILL.md');
+  const creative = read('skills/reel-turnkey/references/creative-motion.md');
+
+  for (const invariant of [
+    /новый черновик/iu,
+    /source_timerange/u,
+    /ProRes 4444/u,
+    /основная камера → ProRes 4444 alpha →[\s\S]{0,80}спикера без фона/iu,
+    /каждый этап/iu,
+    /широк.*(?:blur|glow)/iu,
+    /qa\/capcut-export-check-vNN\.mp4/u,
+    /3–5 секунд/u,
+    /не final, не публикация и не обход approval/iu,
+    /фактический final MP4 прошёл `ffprobe`, полный decode/u,
+    /полный preview/iu,
+    /Final не экспортирован без явного «утверждаю»/u,
+  ]) assert.match(playbook, invariant);
+
+  for (const [name, text] of [['turnkey', turnkey], ['creative', creative]]) {
+    assert.match(text, /техническ.*H\.264.*(?:проб|экспорт)/isu, name);
+    assert.match(text, /не (?:final|является final)[\s\S]{0,40}(?:не )?(?:обход|заменяет) approval/iu, name);
+    assert.match(text, /фактически экспортированн.*MP4|фактический MP4/iu, name);
+  }
+
+  for (const file of [
+    'AGENTS.md',
+    'README.md',
+    'docs/MOTION-KIT.md',
+    'docs/MONTAGE-GUIDE.md',
+    'skills/reel-turnkey/SKILL.md',
+    'skills/reel-turnkey/references/creative-motion.md',
+    'skills/reel-turnkey/references/motion-craft.md',
+  ]) assert.match(read(file), /CAPCUT-CREATIVE-MOTION\.md/u, file);
+
+  assert.match(decisions, /D-054[\s\S]*Управляемый CapCut/iu);
+  assert.match(decisions, /Native preview не считается доказательством экспорта/u);
+  assert.match(decisions, /техническую H\.264-пробу 3–5 секунд/u);
+  assert.doesNotMatch(playbook, /\/Users\/|\/home\/|projects\/20\d\d/u);
+});

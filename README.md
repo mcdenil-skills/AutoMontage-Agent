@@ -1117,6 +1117,9 @@ Remotion (анимация плашек кодом), faster-whisper (распо�
 - [docs/MOTION-KIT.md](docs/MOTION-KIT.md) – motion-слой из деталей kit, проверки G1–G12 и G16, морф вставки
   и наезд камеры на элемент, что
   делать, если проверка остановила работу.
+- [docs/CAPCUT-CREATIVE-MOTION.md](docs/CAPCUT-CREATIVE-MOTION.md) – новый управляемый черновик
+  локального CapCut: исходная нарезка, раздельные alpha-слои, 2.5D/3D-глубина и безопасное
+  обновление timeline без изменения случайного старого проекта.
 - [ARCHITECTURE.md](ARCHITECTURE.md) – модули, потоки данных и границы системы.
 - [TESTING.md](TESTING.md) – от быстрых тестов до проверки готового MP4.
 - [DECISIONS.md](DECISIONS.md) – решения, которые не нужно заново переигрывать в каждой сессии.
