@@ -1,6 +1,6 @@
 {
   "name": "automontage-agent",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "description": "Движок автомонтажа видео для ИИ-агента (Claude Code/Codex). Кросс-платформенный: Windows/macOS/Linux.",
   "license": "MIT",
   "repository": {
@@ -54,6 +54,9 @@
     "playwright": "^1.62.1"
   },
   "overrides": {
+    "cross-spawn": "7.1.0",
+    "terser": "5.51.3",
+    "ws": "8.23.0",
     "zod": "4.6.6"
   }
 }

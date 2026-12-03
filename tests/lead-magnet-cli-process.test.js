@@ -21,7 +21,11 @@ for (const scenario of [
     writeRevision(dir, { facts: scenario.facts });
 
     const result = spawnSync(process.execPath, [cli, 'lead-magnet', 'check', '--projects-dir', projectsDir,
-      '--id', id, '--revision', String(n)], { encoding: 'utf8', timeout: 60000 });
+      '--id', id, '--revision', String(n)], {
+      encoding: 'utf8',
+      timeout: 60000,
+      env: { ...process.env, LEAD_MAGNET_BRAND: '', THEMES_EXT: '' },
+    });
 
     assert.ifError(result.error);
     assert.equal(result.status, scenario.code, `${result.stdout}\n${result.stderr}`);

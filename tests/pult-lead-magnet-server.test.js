@@ -36,7 +36,9 @@ async function start(t, projectsDir, overrides = {}) {
   return { session, calls };
 }
 
-function request(session, pathname, { method = 'GET', token = session.token, origin, json, raw, contentType, headers = {} } = {}) {
+function request(session, pathname, {
+  method = 'GET', token = session.token, origin, json, raw, contentType, declaredLength, headersOnly = false, headers = {},
+} = {}) {
   const allHeaders = { ...headers };
   if (token) allHeaders.authorization = `Bearer ${token}`;
   if (origin) allHeaders.origin = origin;
@@ -44,7 +46,7 @@ function request(session, pathname, { method = 'GET', token = session.token, ori
   if (json !== undefined || raw !== undefined) {
     payload = raw !== undefined ? Buffer.from(raw) : Buffer.from(JSON.stringify(json));
     allHeaders['content-type'] = contentType || (raw !== undefined ? 'application/octet-stream' : 'application/json');
-    allHeaders['content-length'] = payload.length;
+    allHeaders['content-length'] = declaredLength ?? payload.length;
   }
   return new Promise((resolve, reject) => {
     const outgoing = http.request({
@@ -56,12 +58,13 @@ function request(session, pathname, { method = 'GET', token = session.token, ori
         const body = Buffer.concat(chunks);
         let parsed = null;
         try { parsed = JSON.parse(body.toString('utf8')); } catch (_) { parsed = null; }
+        if (headersOnly) outgoing.destroy();
         resolve({ status: response.statusCode, headers: response.headers, body, json: parsed });
       });
     });
     outgoing.on('error', reject);
-    if (payload) outgoing.write(payload);
-    outgoing.end();
+    if (headersOnly) outgoing.flushHeaders();
+    else outgoing.end(payload || undefined);
   });
 }
 
@@ -242,8 +245,9 @@ test('reference upload refuses spoofed types, wrong content type, oversize, fore
   const spoofed = await upload({ raw: Buffer.from('MZ\u0090\u0000 not an image') });
   assert.deepEqual([spoofed.status, spoofed.json.code], [400, 'REFERENCE_INVALID']);
   assert.equal((await upload({ raw: PNG_BYTES, contentType: 'image/png' })).status, 415);
-  const huge = Buffer.concat([Buffer.from('%PDF-'), Buffer.alloc(30 * 1024 * 1024)]);
-  assert.equal((await upload({ raw: huge })).status, 413);
+  assert.equal((await upload({
+    raw: Buffer.from('%PDF-'), declaredLength: (30 * 1024 * 1024) + 1, headersOnly: true,
+  })).status, 413);
   assert.equal((await request(session, '/api/lead-magnet/reference?key=clip', { method: 'POST', raw: PNG_BYTES })).status, 403);
   assert.equal((await request(session, '/api/lead-magnet/reference?key=nope', { method: 'POST', origin: session.origin, raw: PNG_BYTES })).status, 404);
   assert.equal(fs.existsSync(path.join(projectsDir, 'clip', 'pult', 'lead-magnet-refs')), false);
