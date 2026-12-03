@@ -355,6 +355,10 @@ test('watching a past render disables edits and approval until returning to the 
 
 test('a dead server shows a Russian message, never the raw fetch error', async ({ page }) => {
   await page.goto(session.url);
+  // page.goto() ждёт загрузку документа, но не фоновый init() -> refresh(). Если закрыть
+  // сервер раньше, тот первый успешный refresh может завершиться после проверяемого отказа
+  // и очистить сообщение как будто связь восстановилась.
+  await expect(page.locator('.card', { hasText: 'Перфекционизм – тормоз' })).toBeVisible();
   await session.close();
   await page.evaluate(() => refresh());
   await expect(page.locator('[data-notice]')).toHaveText(

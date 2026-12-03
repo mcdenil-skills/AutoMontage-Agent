@@ -1889,12 +1889,15 @@ test('busy validation rolls back undo redo and boundary attempts to the last ver
     const finishOtherImportAndRecover = async () => {
       await other.getByRole('button', { name: /отменить загрузку/i }).click();
       await expect(other.locator('[data-media-import-status]')).toHaveAttribute('data-phase', 'aborted');
-      await page.waitForTimeout(500);
-      const recovered = page.waitForResponse((response) => (
-        response.url().endsWith('/api/validate') && response.status() === 200
-      ));
-      await page.getByRole('button', { name: /повторить проверку/i }).click();
-      await recovered;
+      // UI уже показывает aborted, но серверная import/FFmpeg-блокировка освобождается
+      // асинхронно. Повторяем явное действие пользователя, пока сервер не подтвердит 200.
+      await expect.poll(async () => {
+        const responsePromise = page.waitForResponse((response) => (
+          response.url().endsWith('/api/validate')
+        ));
+        await page.getByRole('button', { name: /повторить проверку/i }).click();
+        return (await responsePromise).status();
+      }, { timeout: 10_000, intervals: [100, 250, 500] }).toBe(200);
       await expect(page.locator('[data-transient-busy]')).toBeHidden();
       await expectQueuePreserved();
     };
