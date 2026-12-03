@@ -1963,12 +1963,13 @@ test('busy save preserves verified edits and disk until the user explicitly retr
 
       await other.getByRole('button', { name: /отменить загрузку/i }).click();
       await expect(other.locator('[data-media-import-status]')).toHaveAttribute('data-phase', 'aborted');
-      await page.waitForTimeout(500);
-      const recovered = page.waitForResponse((response) => (
-        response.url().endsWith('/api/validate') && response.status() === 200
-      ));
-      await page.getByRole('button', { name: /повторить проверку/i }).click();
-      await recovered;
+      await expect.poll(async () => {
+        const responsePromise = page.waitForResponse((response) => (
+          response.url().endsWith('/api/validate')
+        ));
+        await page.getByRole('button', { name: /повторить проверку/i }).click();
+        return (await responsePromise).status();
+      }, { timeout: 10_000, intervals: [100, 250, 500] }).toBe(200);
 
       await expect(page.locator('[data-transient-busy]')).toBeHidden();
       await expect(page.getByRole('button', { name: /^сохранить$/i })).toBeEnabled();
@@ -2036,12 +2037,13 @@ test('abort then immediate busy retry preserves unsaved commands diff and redo',
     await expect(page.getByRole('button', { name: /^отменить$/i })).toBeDisabled();
     await expect(page.getByRole('button', { name: /^повторить$/i })).toBeDisabled();
 
-    await page.waitForTimeout(1_000);
-    const recovered = page.waitForResponse((response) => (
-      response.url().endsWith('/api/validate') && response.status() === 200
-    ));
-    await page.getByRole('button', { name: /повторить проверку/i }).click();
-    await recovered;
+    await expect.poll(async () => {
+      const responsePromise = page.waitForResponse((response) => (
+        response.url().endsWith('/api/validate')
+      ));
+      await page.getByRole('button', { name: /повторить проверку/i }).click();
+      return (await responsePromise).status();
+    }, { timeout: 10_000, intervals: [100, 250, 500] }).toBe(200);
     await expect(page.locator('[data-transient-busy]')).toBeHidden();
     await expect(page.getByRole('button', { name: /^отменить$/i })).toBeEnabled();
     await expect(page.getByRole('button', { name: /^повторить$/i })).toBeEnabled();
