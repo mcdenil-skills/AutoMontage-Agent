@@ -1114,7 +1114,7 @@ Remotion (анимация плашек кодом), faster-whisper (распо�
 - [docs/TAKES.md](docs/TAKES.md) – монтаж одного ролика из нескольких дублей или разных записей.
 - [docs/MONTAGE-GUIDE.md](docs/MONTAGE-GUIDE.md) – простая инструкция от исходника до final MP4.
 - [docs/SCENE-CATALOG.md](docs/SCENE-CATALOG.md) – семь официальных сцен и их возможности.
-- [docs/MOTION-KIT.md](docs/MOTION-KIT.md) – motion-слой из деталей kit, проверки G1–G12 и G16, морф вставки
+- [docs/MOTION-KIT.md](docs/MOTION-KIT.md) – motion-слой из деталей kit, проверки G1–G12, G16 и G17, морф вставки
   и наезд камеры на элемент, что
   делать, если проверка остановила работу.
 - [docs/CAPCUT-CREATIVE-MOTION.md](docs/CAPCUT-CREATIVE-MOTION.md) – новый управляемый черновик

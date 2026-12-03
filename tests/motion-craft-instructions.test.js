@@ -62,8 +62,13 @@ test('motion-craft: на него ссылаются все motion-скиллы 
     'AGENTS.md',
   ];
   for (const file of files) {
-    const links = [...read(file).matchAll(/\]\(([^)\s]*motion-craft\.md)\)/gu)].map(m => m[1]);
-    assert.ok(links.length > 0, `${file}: нет ссылки на motion-craft.md`);
+    const source = read(file);
+    const links = [...source.matchAll(/\]\(([^)\s]*motion-craft\.md)\)/gu)].map(m => m[1]);
+    if (source.includes('`skills/reel-turnkey/references/motion-craft.md`')) {
+      assert.ok(fs.existsSync(path.join(ROOT, 'skills/reel-turnkey/references/motion-craft.md')));
+      continue;
+    }
+    assert.ok(links.length > 0, `${file}: нет ссылки или repo-пути на motion-craft.md`);
     for (const link of links) {
       assert.ok(fs.existsSync(path.resolve(ROOT, path.dirname(file), link)), `${file}: ${link}`);
     }

@@ -4,7 +4,18 @@ const { spawnSync } = require('node:child_process');
 const { EventEmitter } = require('node:events');
 const path = require('node:path');
 const { runForwardingSignals, SIGNAL_FORWARDING } = require('../scripts/cli');
+const { version } = require('../package.json');
 const cli = path.resolve(__dirname, '../scripts/cli.js');
+
+test('public CLI prints the package version without starting the build pipeline', () => {
+  for (const flag of ['--version', '-v']) {
+    const result = spawnSync(process.execPath, [cli, flag], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), version);
+    assert.equal(result.stderr, '');
+  }
+});
+
 test('public CLI advertises motion and routes it ahead of legacy build', () => {
   const help = spawnSync(process.execPath, [cli, '--help'], { encoding: 'utf8' });
   assert.match(help.stdout, /automontage motion/);

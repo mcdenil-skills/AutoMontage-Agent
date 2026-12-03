@@ -52,7 +52,7 @@ test('brief-package: поле transition описано', () => {
 test('motion-reel и creative-motion: переходы и морф упомянуты, копии равны канону', () => {
   const skill = read('skills/motion-reel/SKILL.md');
   assert.match(skill, /transition/u);
-  assert.match(skill, /motion-craft\.md#переходы/u);
+  assert.match(skill, /skills\/reel-turnkey\/references\/motion-craft\.md[^\n]*«Переходы»/u);
   const creative = read('skills/reel-turnkey/references/creative-motion.md');
   assert.match(creative, /вставка, растущая из элемента/u);
   assert.match(creative, /наезд камеры на элемент/u);

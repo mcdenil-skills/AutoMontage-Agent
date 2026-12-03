@@ -59,7 +59,11 @@ test('the funnel provider is read-only in this stage', () => {
 });
 
 test('adapters point to the canonical skill and AGENTS routes inbox lines to it', () => {
-  for (const adapter of ['.claude/skills/lead-magnet/SKILL.md', '.codex/skills/lead-magnet/SKILL.md']) {
+  for (const adapter of [
+    '.agents/skills/lead-magnet/SKILL.md',
+    '.claude/skills/lead-magnet/SKILL.md',
+    '.codex/skills/lead-magnet/SKILL.md',
+  ]) {
     const text = read(adapter);
     assert.match(text, /^---\nname: lead-magnet\n/u);
     assert.ok(text.includes('../../../skills/lead-magnet/SKILL.md'));

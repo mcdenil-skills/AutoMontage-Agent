@@ -17,6 +17,15 @@ for (const skill of ['reel-turnkey', 'motion-reel', 'ai-promo']) {
   });
 }
 
+test('skill evals follow D-051: promoted preview is not rendered twice', () => {
+  const aiPromo = fs.readFileSync(path.join(ROOT, 'skills/ai-promo/evals/evals.json'), 'utf8');
+  const turnkey = fs.readFileSync(path.join(ROOT, 'skills/reel-turnkey/evals/evals.json'), 'utf8');
+  assert.match(aiPromo, /если команда напечатала final, не рендерит повторно/u);
+  assert.match(turnkey, /preview повышен до final, не рендерит его повторно/u);
+  assert.doesNotMatch(aiPromo, /approve-brief с --confirm-preview-viewed и final через automontage motion/u);
+  assert.doesNotMatch(turnkey, /рендерит её через ReelScenes/u);
+});
+
 for (const skill of ['reel-turnkey', 'motion-reel', 'ai-promo']) {
   test(`${skill}: an approval that already promoted the clean preview needs no final render (#110)`, () => {
     const text = fs.readFileSync(path.join(ROOT, 'skills', skill, 'SKILL.md'), 'utf8');

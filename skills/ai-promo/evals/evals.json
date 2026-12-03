@@ -27,7 +27,7 @@
       "query": "Preview промо готов, QA прошёл. Собери финал.",
       "expectations": [
         "Не считает успешный QA утверждением и ждёт явного «утверждаю» пользователя к показанной версии.",
-        "После утверждения выполняет approve-brief с --confirm-preview-viewed и final через automontage motion --brief.",
+        "После утверждения выполняет approve-brief с --confirm-preview-viewed; если команда напечатала final, не рендерит повторно, иначе собирает final через automontage motion --brief.",
         "Проверяет final: H.264/AAC, 1080×1920, 30 FPS, −14±1 LUFS, true peak ≤ −1,5 dBTP, без watermark."
       ]
     },
