@@ -19,8 +19,8 @@ OpenAI/Anthropic API для сценария, режиссуры или монт
 ## Сначала покажи выбор монтажа
 
 Прочитай [`reel-turnkey/references/creative-motion.md`](../reel-turnkey/references/creative-motion.md).
-Прочитай [`reel-turnkey/references/motion-craft.md`](../reel-turnkey/references/motion-craft.md) – числа и запреты движения.
-Приём под каждую фразу речи подбирай по [`reel-turnkey/references/motion-library.md`](../reel-turnkey/references/motion-library.md) – каталог 703 анимаций Opus 5.5: что сказал спикер → приём → пример и как перенести.
+Прочитай `skills/reel-turnkey/references/motion-craft.md` – числа и запреты движения.
+Приём под каждую фразу речи подбирай по `skills/reel-turnkey/references/motion-library.md` – каталог 703 анимаций Opus 5.5: что сказал спикер → приём → пример и как перенести.
 Если пользователь ещё не выбрал маршрут, сразу покажи карточку **«Что делаем?»** (вопрос «Как монтируем?»)
 только с неясными вопросами: формат (вертикаль 9:16 или горизонталь 16:9 – `--aspect horizontal`)
 и способ монтажа – уникальный Creative Motion (рекомендуется), Creative Motion + оверлеи
@@ -163,7 +163,7 @@ is empty» (CLI сам печатает её с путём проекта) ил�
 
 Переходы между сценами задаёт необязательное поле сцены `transition` (`cut` по умолчанию,
 `fade`, `slide`, `wipe`, `push`; поля и числа – в [reference](references/brief-package.md),
-правила – в [motion-craft.md](../reel-turnkey/references/motion-craft.md#переходы)): только на
+правила – в `skills/reel-turnkey/references/motion-craft.md`, раздел «Переходы»: только на
 смене мысли, один «большой» переход (`push`) на ролик, у первой сцены перехода нет.
 
 Проверенные фото/видео и музыка должны лежать локально внутри workspace и иметь SHA-256.
@@ -187,7 +187,7 @@ Remote URL и неподтверждённый файл не подставля�
 рендера видео: `automontage layer sheet --mode moments --project-dir projects/<id>` кладёт кадры
 ключевых моментов, лист и телефонный лист в `qa/moments-stills-*`. Запусти субагента
 `motion-critic` (в Codex – отдельного агента с заданием из
-[`motion-critic.md`](../reel-turnkey/references/motion-critic.md)); передай ему путь к свежему
+`skills/reel-turnkey/references/motion-critic.md`); передай ему путь к свежему
 `qa/moments-stills-<sha8>.json`, который напечатал `layer sheet`, и номер круга. Он только читает
 кадры и отвечает JSON-отчётом. Сохрани ответ в файл и прогони `automontage critic --project-dir
 projects/<id> --report <файл.json>`: команда сверяет отчёт с последними кадрами и текущим ТЗ и
@@ -291,7 +291,7 @@ Master – один раз из оригинала: `--edit edit/roughcut-vNN.js
    видео: `automontage layer sheet --mode moments --project-dir projects/<папка> --layer motion-vNN`
    кладёт кадры ключевых моментов, лист и телефонный лист в `qa/moments-stills-*` (слой должен
    пройти `layer check`, иначе команда отказывает). Запусти субагента `motion-critic` (в Codex –
-   отдельного агента с заданием из [`motion-critic.md`](../reel-turnkey/references/motion-critic.md)); передай ему путь к
+   отдельного агента с заданием из `skills/reel-turnkey/references/motion-critic.md`); передай ему путь к
    свежему `qa/moments-stills-<sha8>.json`, который напечатал `layer sheet`, и номер круга. Он только
    читает кадры и отвечает JSON-отчётом. Сохрани ответ в файл и прогони `automontage critic
    --project-dir projects/<папка> --report <файл.json>`: команда сверяет отчёт с последними кадрами и

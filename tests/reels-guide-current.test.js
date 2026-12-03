@@ -67,6 +67,21 @@ test('урок 04 и README курса начинаются с карточки 
   assert.match(flat(`${GUIDE}/README.md`), /финал за секунды/iu);
 });
 
+test('курс v1.28 объясняет дополнительный редактируемый CapCut без обхода approval', () => {
+  for (const name of ['README.md', '04-montage.md', 'PROMPTS.md']) {
+    const text = flat(`${GUIDE}/${name}`);
+    assert.match(text, /CapCut/u, name);
+    assert.match(text, /alpha/u, name);
+    assert.match(text, /preview/u, name);
+    assert.match(text, /Утверждаю/u, name);
+  }
+  const lesson = flat(`${GUIDE}/04-montage.md`);
+  assert.match(lesson, /субтитр\S* нативн/iu);
+  assert.match(lesson, /backup/iu);
+  assert.match(lesson, /техническ\S* экспорт/iu);
+  assert.match(lesson, /CAPCUT-CREATIVE-MOTION\.md/u);
+});
+
 test('урок 01: раздел обновления движка с npm ci и фразой агенту', () => {
   const text = read(`${GUIDE}/01-setup.md`);
   const start = text.search(/^## .*Обновление движка/mu);

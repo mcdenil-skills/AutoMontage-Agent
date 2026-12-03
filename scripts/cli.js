@@ -6,11 +6,13 @@
 //   automontage motion <audio> --project <name> – создать motion-черновик
 //   automontage demo                        – собрать демо из примера в репозитории
 //   automontage --help                      – помощь
+//   automontage --version                   – версия движка
 const path = require('path');
 const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
 const { buildDemoArgs, buildMotionDemoArgs, ensureOutputDestination } = require('./project/cli-options');
 const { configureMediaToolPath } = require('./env');
+const { version } = require('../package.json');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -172,6 +174,7 @@ function runForwardingSignals({ script, signalExitCodes }, args, {
 }
 
 function main(argv = process.argv.slice(2)) {
+  if (argv[0] === '--version' || argv[0] === '-v') { console.log(version); process.exit(0); }
   if (!argv.length || argv[0] === '--help' || argv[0] === '-h') { help(); process.exit(0); }
 
   try {

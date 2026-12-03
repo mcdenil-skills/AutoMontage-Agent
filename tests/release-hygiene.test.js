@@ -312,6 +312,23 @@ test('release checker accepts provenance rows using repo-relative binary paths',
   assert.equal(result.issues.some((entry) => entry.rule === 'asset-provenance'), false);
 });
 
+test('release checker validates links in live guides and skills but ignores historical archives', (t) => {
+  const root = makeRepository(t);
+  write(root, 'docs/MONTAGE-GUIDE.md', '# Guide\n\n[Broken](missing-guide.md)\n');
+  write(root, 'skills/example/SKILL.md', '# Skill\n\n[Broken](missing-reference.md)\n');
+  write(root, 'docs/superpowers/plans/2026-01-01-old.md', '# Historical plan\n\n[Snapshot](missing-old-file.md)\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'markdown link coverage']);
+
+  const result = checkRelease({ cwd: root, tree: 'HEAD' });
+  const linkIssues = result.issues.filter((entry) => entry.rule === 'markdown-link');
+
+  assert.deepEqual(linkIssues.map((entry) => entry.file).sort(), [
+    'docs/MONTAGE-GUIDE.md',
+    'skills/example/SKILL.md',
+  ]);
+});
+
 test('release checker normalizes provenance paths before stale-row comparison', (t) => {
   for (const documentedPath of ['./public/card.webp', 'public\\card.webp']) {
     const root = makeRepository(t);

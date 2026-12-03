@@ -9,7 +9,7 @@ contact_links:
   - name: Курс «Ролики с нуля»
     url: https://github.com/mcdenil-skills/AutoMontage-Agent/blob/main/docs/reels-guide/README.md
     about: Путь новичка от идеи и текста до публикации ролика.
-  - name: Motion-kit и проверки G1–G12
+  - name: Motion-kit и проверки G1–G12, G16–G17
     url: https://github.com/mcdenil-skills/AutoMontage-Agent/blob/main/docs/MOTION-KIT.md
     about: Что делать, если проверка остановила preview, и как устроен motion-слой.
   - name: Как вести задачи

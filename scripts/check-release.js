@@ -7,16 +7,15 @@ const MAX_GIT_OUTPUT = 128 * 1024 * 1024;
 const EM_DASH = String.fromCodePoint(0x2014);
 const BINARY_ASSET = /\.(?:png|jpe?g|gif|webp|avif|svg|mp4|mov|m4v|webm|mp3|wav|m4a|aac|flac|ogg|woff2?|ttf|otf)$/i;
 const TEXT_FILE = /(?:^|\/)(?:[^/]+\.(?:c?js|jsx|mjs|json|md|html|css|py|sh|toml|ya?ml|txt)|\.env\.example)$/i;
-const CANONICAL_MARKDOWN = new Set([
-  'AGENTS.md',
-  'ARCHITECTURE.md',
-  'ASSETS.md',
-  'CHANGELOG.md',
-  'DECISIONS.md',
-  'README.md',
-  'TESTING.md',
-  'SECURITY.md',
-  'docs/TEMPLATES.md',
+const ARCHIVED_MARKDOWN = new Set([
+  'HANDOFF.md',
+  'PLAN.md',
+  'docs/PHASE4-adaptive.md',
+  'docs/STEP-03-broll.md',
+  'docs/STEP-04-captions.md',
+  'docs/STEP-06-pipeline.md',
+  'docs/STEP-P1-tighten-finish.md',
+  'docs/UPGRADES.md',
 ]);
 const INHERITED_SYSTEM_ENV = new Set(['PATH']);
 const PRIVATE_PATTERNS = [
@@ -349,7 +348,14 @@ function markdownTarget(raw) {
 
 function checkMarkdownLinks(files, read, issues) {
   const tracked = new Set(files);
-  for (const file of [...CANONICAL_MARKDOWN].filter((name) => tracked.has(name))) {
+  const currentMarkdown = files.filter((file) => (
+    file.endsWith('.md')
+    && !ARCHIVED_MARKDOWN.has(file)
+    && !file.startsWith('docs/research/')
+    && !file.startsWith('docs/superpowers/plans/')
+    && !file.startsWith('docs/superpowers/specs/')
+  ));
+  for (const file of currentMarkdown) {
     const source = read(file);
     for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
       const target = markdownTarget(match[1]);

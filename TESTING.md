@@ -12,9 +12,8 @@ npm test
 
 `npm test` использует встроенный Node test runner и запускает `tests/*.test.js`.
 На машине с ограниченной памятью используйте `npm test -- --test-concurrency=2`.
-Тесты запускайте без личного `LEAD_MAGNET_BRAND`: CLI-фикстура пока наследует его
-(известный баг #76); на macOS/Linux: `env -u LEAD_MAGNET_BRAND npm test`.
-Настройки рабочего пульта и бренд-пак не меняются.
+CLI-фикстура явно очищает `LEAD_MAGNET_BRAND`, поэтому личный бренд-пак из окружения в тесты не
+попадает. Настройки рабочего пульта и бренд-пак не меняются.
 
 `project-clean.test.js` проверяет защиту активной нарезки с заданными часами и датами
 файлов, в том числе после перепубликации нарезки и master. Так дробное время файловой
@@ -590,13 +589,17 @@ Windows audio probe/workspace плюс Linux motion smoke без secrets. Каж
 выполняется отдельным run-step: последующая успешная native-команда не может скрыть ранний отказ. Эти проверки читают
 кандидат как данные; реальные CLI help и renderer проверяет отдельный smoke.
 Current-tree правила
-сверяют версию, Node engines, env-декларации, локальные Markdown-ссылки, приватные id,
+сверяют версию, Node engines, env-декларации, локальные Markdown-ссылки во всех живых
+руководствах и навыках, приватные id,
 версионные release notes и полный бинарный инвентарь `ASSETS.md`. Для release candidate
 `CHANGELOG.md` обязан содержать ровно одну dated-секцию текущей версии вида
 `## [X.Y.Z] - YYYY-MM-DD` с реальной UTC-календарной датой; `[Unreleased]` в этот момент полностью пуст.
 В version section нужны хотя бы один `###` подраздел и bullet, а для patch-версии – `### Исправлено`.
 Каждый tracked public binary (изображение, видео, аудио или шрифт) требует полную строку с repo-relative
 путём в `ASSETS.md`.
+Исторические `HANDOFF.md`, `PLAN.md`, `docs/STEP-*`, `docs/PHASE4-adaptive.md`,
+`docs/UPGRADES.md`, датированные `docs/research/` и `docs/superpowers/{plans,specs}/` остаются
+снимками своего времени: release-check не требует чинить их старые относительные ссылки.
 При наличии `--base` добавляется diff-проверка
 публичной пунктуации; если history/ref недоступен, ошибка содержит команду fetch.
 

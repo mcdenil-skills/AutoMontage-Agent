@@ -81,8 +81,13 @@ test('motion-library: на каталог ссылаются навыки motion
     `${DIR}/creative-motion.md`, `${DIR}/motion-craft.md`, 'skills/reel-turnkey/SKILL.md', 'skills/motion-reel/SKILL.md',
     'skills/ai-promo/SKILL.md', 'skills/reel-from-donor/SKILL.md', 'docs/MOTION-KIT.md', 'AGENTS.md',
   ]) {
-    const links = [...read(file).matchAll(/\]\(([^)\s]*motion-library\.md)(?:#[^)\s]*)?\)/gu)].map((match) => match[1]);
-    assert.ok(links.length > 0, `${file}: нет ссылки на motion-library.md`);
+    const source = read(file);
+    const links = [...source.matchAll(/\]\(([^)\s]*motion-library\.md)(?:#[^)\s]*)?\)/gu)].map((match) => match[1]);
+    if (source.includes('`skills/reel-turnkey/references/motion-library.md`')) {
+      assert.ok(fs.existsSync(path.join(ROOT, 'skills/reel-turnkey/references/motion-library.md')));
+      continue;
+    }
+    assert.ok(links.length > 0, `${file}: нет ссылки или repo-пути на motion-library.md`);
     for (const link of links) assert.ok(fs.existsSync(path.resolve(ROOT, path.dirname(file), link)), `${file}: ${link}`);
   }
 });
