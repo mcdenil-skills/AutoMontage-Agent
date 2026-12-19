@@ -36,6 +36,16 @@ test('motion-critic: субагент только читает и ссылае�
   assert.ok(agent.includes('skills/reel-turnkey/references/motion-critic.md'));
 });
 
+test('motion-critic: Codex и Claude получают одно и то же задание', () => {
+  const codex = read('.codex/agents/motion-critic.toml').replaceAll('\r\n', '\n');
+  const claude = read(AGENT).replaceAll('\r\n', '\n');
+  const task = claude.split('\n---\n')[1].trim();
+  assert.match(codex, /^name = "motion-critic"$/mu);
+  assert.match(codex, /^description = ".+"$/mu);
+  assert.ok(codex.includes(`developer_instructions = """\n${task}"""`));
+  assert.ok(task.includes('schema/critic-report.schema.json'));
+});
+
 test('motion-critic: четыре маршрута Creative Motion содержат цикл критика', () => {
   for (const route of ROUTES) {
     const text = read(route);

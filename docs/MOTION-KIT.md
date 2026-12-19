@@ -771,6 +771,9 @@ automontage layer stock --project-dir projects/<ролик> --layer motion-v01 \
 
 **`critic`** (`automontage critic --project-dir <проект> --report <файл.json>`)
 
+- В Codex выбери проектного агента [motion-critic](../.codex/agents/motion-critic.toml).
+  Если он недоступен, передай отдельному агенту [то же задание](../skills/reel-turnkey/references/motion-critic.md).
+  Критик должен только читать кадры и вернуть JSON. Права он наследует от родительской сессии.
 - Порядок: цикл критика идёт до рендера preview – `layer check` → `layer sheet --mode moments`
   (кадры из композиции) → критик → правки → снова кадры, не больше трёх кругов. Внутри цикла
   только кадры: рендер видео внутри цикла запрещён; preview рендерится один раз после `stop`.
