@@ -1,5 +1,6 @@
 # Python-зависимости движка (ставятся один раз: pip install -r requirements.txt)
 faster-whisper>=1.2.1   # распознавание речи → субтитры со словными таймкодами (локально)
+filelock>=4.3.0; python_version >= "3.11"  # блокировки кеша моделей Hugging Face
 av>=11,<19              # декодер звука для faster-whisper; PyAV 19 несовместим с 1.2.1 (#98)
 opencv-python>=4.8      # ОПЦ: детекция лица (--autopos, --reframe). Базовый монтаж без неё
 numpy>=1.24             # ОПЦ: обработка кадров и генерация бита (идёт с opencv)
